@@ -5,7 +5,7 @@ import Textarea from "./TextArea"
 import Button from "./Button"
 import ButtonGroup from "./ButtonGroup"
 
-export default function ChronicleForm({ onCancel, method }) {
+export default function ChronicleForm({ onCancel, method, chronicle = {} }) {
     return (
         <Form method={method}>
             <Input
@@ -13,9 +13,15 @@ export default function ChronicleForm({ onCancel, method }) {
                 type="text"
                 name="title"
                 placeholder="Bitte einen Titel eingeben"
+                defaultValue={chronicle.title}
             />
 
-            <Textarea label="Text: *" name="text" placeholder="Bitte einen Text eingeben" />
+            <Textarea
+                label="Text: *"
+                name="text"
+                placeholder="Bitte einen Text eingeben"
+                defaultValue={chronicle.text}
+            />
 
             <ButtonGroup>
                 <Button type="submit">Speichern</Button>

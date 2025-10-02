@@ -9,6 +9,7 @@ import ChronicleListRoute from "./routes/ChronicleListRoute"
 import ChronicleDetailRoute from "./routes/ChronicleDetailRoute"
 import ChronicleCreateRoute from "./routes/ChronicleCreateRoute"
 import ChronicleEditRoute from "./routes/ChronicleEditRoute"
+import MyErrorPage from "@/components/MyErrorPage"
 
 const router = createBrowserRouter([
     {
@@ -29,6 +30,8 @@ const router = createBrowserRouter([
                 path: "/chronicles/:id/edit",
                 element: <ChronicleEditRoute />,
                 loader: ChronicleEditRoute.loader,
+                action: ChronicleEditRoute.action,
+                errorElement: <MyErrorPage />,
             },
             {
                 path: "/chronicles/create",
